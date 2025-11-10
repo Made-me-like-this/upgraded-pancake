@@ -1,0 +1,6 @@
+Django
+Pillow
+django-social-share
+whitenoise
+weasyprint
+xhtml2pdf

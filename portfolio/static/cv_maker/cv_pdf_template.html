@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{ user.username }} - CV</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 1cm;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.5;
+        }
+        .cv-document {
+            max-width: 21cm;
+            margin: 0 auto;
+            padding: 2cm;
+            box-sizing: border-box;
+        }
+        header {
+            margin-bottom: 2em;
+        }
+        .cv-name {
+            font-size: 2em;
+            margin: 0 0 0.5em 0;
+            color: #2c3e50;
+        }
+        .cv-contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1em;
+            font-size: 0.9em;
+        }
+        h2 {
+            color: #2c3e50;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 0.3em;
+            margin: 1.5em 0 1em 0;
+        }
+        .cv-entry {
+            margin-bottom: 1.5em;
+        }
+        .entry-header {
+            margin-bottom: 0.5em;
+        }
+        h3 {
+            margin: 0;
+            font-size: 1.2em;
+            color: #3498db;
+        }
+        .entry-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1em;
+            font-size: 0.9em;
+            margin-top: 0.3em;
+        }
+        .entry-organization {
+            font-weight: bold;
+        }
+        .entry-description {
+            font-size: 0.95em;
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1em;
+        }
+        .skill-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5em;
+        }
+        .skill-name {
+            width: 40%;
+            font-weight: bold;
+        }
+        .skill-level {
+            width: 60%;
+        }
+        .skill-bar {
+            background-color: #eee;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .skill-progress {
+            height: 100%;
+            background-color: #3498db;
+        }
+        .skill-beginner { width: 25%; }
+        .skill-intermediate { width: 50%; }
+        .skill-advanced { width: 75%; }
+        .skill-expert { width: 100%; }
+
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .certification-entry {
+            margin-bottom: 1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-document">
+        <header>
+            <h1 class="cv-name">{{ user.username }}</h1>
+            <div class="cv-contact-info">
+                {% if cv.email %}<div>Email: {{ cv.email }}</div>{% endif %}
+                {% if cv.phone %}<div>Phone: {{ cv.phone }}</div>{% endif %}
+                {% if cv.address %}<div>Address: {{ cv.address }}</div>{% endif %}
+                {% if cv.website %}<div>Website: {{ cv.website }}</div>{% endif %}
+            </div>
+        </header>
+
+        {% if cv.summary %}
+        <section class="cv-summary">
+            <h2>Professional Summary</h2>
+            <p>{{ cv.summary }}</p>
+        </section>
+        {% endif %}
+
+        {% if cv.experiences.all %}
+        <section class="cv-experience">
+            <h2>Experience</h2>
+            {% for experience in cv.experiences.all %}
+            <div class="cv-entry">
+                <div class="entry-header">
+                    <h3>{{ experience.position }}</h3>
+                    <div class="entry-meta">
+                        <div class="entry-organization">{{ experience.company }}</div>
+                        {% if experience.location %}<div class="entry-location">{{ experience.location }}</div>{% endif %}
+                        <div class="entry-date">
+                            {{ experience.start_date|date:"M Y" }} -
+                            {% if experience.current %}Present{% else %}{{ experience.end_date|date:"M Y" }}{% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% if experience.description %}
+                <div class="entry-description">
+                    {{ experience.description|linebreaks }}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        {% if cv.educations.all %}
+        <section class="cv-education">
+            <h2>Education</h2>
+            {% for education in cv.educations.all %}
+            <div class="cv-entry">
+                <div class="entry-header">
+                    <h3>{{ education.degree }}{% if education.field_of_study %} in {{ education.field_of_study }}{% endif %}</h3>
+                    <div class="entry-meta">
+                        <div class="entry-organization">{{ education.institution }}</div>
+                        <div class="entry-date">
+                            {{ education.start_date|date:"M Y" }} -
+                            {% if education.current %}Present{% else %}{{ education.end_date|date:"M Y" }}{% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% if education.description %}
+                <div class="entry-description">
+                    {{ education.description|linebreaks }}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        {% if cv.skills.all %}
+        <section class="cv-skills">
+            <h2>Skills</h2>
+            <div class="skills-grid">
+                {% for skill in cv.skills.all %}
+                <div class="skill-item">
+                    <div class="skill-name">{{ skill.name }}</div>
+                    <div class="skill-level">
+                        <div class="skill-bar">
+                            <div class="skill-progress skill-{{ skill.level }}"></div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        {% if cv.projects.all %}
+        <section class="cv-projects">
+            <h2>Projects</h2>
+            {% for project in cv.projects.all %}
+            <div class="cv-entry">
+                <div class="entry-header">
+                    <h3>{{ project.title }}</h3>
+                    {% if project.url %}
+                    <div class="entry-meta">
+                        <div>URL: {{ project.url }}</div>
+                    </div>
+                    {% endif %}
+                </div>
+                {% if project.description %}
+                <div class="entry-description">
+                    {{ project.description|linebreaks }}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        {% if cv.certifications.all %}
+        <section class="cv-certifications">
+            <h2>Certifications</h2>
+            {% for certification in cv.certifications.all %}
+            <div class="cv-entry certification-entry">
+                <div class="entry-header">
+                    <h3>{{ certification.name }}</h3>
+                    <div class="entry-meta">
+                        <div class="entry-organization">{{ certification.organization }}</div>
+                        {% if certification.date %}
+                        <div class="entry-date">{{ certification.date|date:"M Y" }}</div>
+                        {% endif %}
+                        {% if certification.url %}
+                        <div>URL: {{ certification.url }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+    </div>
+</body>
+</html>

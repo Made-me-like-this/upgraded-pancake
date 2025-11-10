@@ -1,0 +1,75 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}{{ info.second_name }} - Developer Portfolio{% endblock %}
+{% block meta_description %}{{ info.first_name }} {{ info.second_name }}'s personal website. Explore my skills, projects, and more.{% endblock %}
+{% block meta_keywords %}{{ info.first_name }}, {{ info.second_name }}, developer, portfolio, projects, programming{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Hello, I'm <span class="highlight">{{ info.second_name }}</span></h1>
+        <p class="subtitle">Also known as {{ info.first_name }}</p>
+        <div class="hero-bio">
+            {{ info.bio|safe|truncatewords:50 }}
+        </div>
+        <div class="hero-buttons">
+            <a href="{% url 'projects' %}" class="btn btn-primary">View My Work</a>
+            <a href="{% url 'contact' %}" class="btn btn-secondary">Get In Touch</a>
+        </div>
+    </div>
+    {% if info.profile_image %}
+    <div class="hero-image">
+        <img src="{{ info.profile_image.url }}" alt="{{ info.first_name }} {{ info.second_name }}">
+    </div>
+    {% endif %}
+</section>
+
+<section class="skills">
+    <h2>My Skills</h2>
+    <div class="skills-container">
+        {% for skill in skills %}
+        <div class="skill-card">
+            <h3>{{ skill.name }}</h3>
+            {% if skill.description %}
+            <p>{{ skill.description }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="featured-projects">
+    <h2>Featured Projects</h2>
+    <div class="projects-grid">
+        {% for project in featured_projects %}
+        <div class="project-card">
+            {% if project.image %}
+            <div class="project-image">
+                <img src="{{ project.image.url }}" alt="{{ project.title }}">
+            </div>
+            {% endif %}
+            <div class="project-content">
+                <h3>{{ project.title }}</h3>
+                <p>{{ project.description|truncatewords:10 }}</p>
+
+                <div class="project-links">
+                    {% if project.github_url %}
+                    <a href="{{ project.github_url }}" target="_blank" rel="noopener" class="btn btn-sm">
+                        <i class="fab fa-github"></i> Code
+                    </a>
+                    {% endif %}
+                    {% if project.live_url %}
+                    <a href="{{ project.live_url }}" target="_blank" rel="noopener" class="btn btn-sm btn-primary">
+                        <i class="fas fa-external-link-alt"></i> Live Demo
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="view-all">
+        <a href="{% url 'projects' %}" class="btn btn-secondary">View All Projects</a>
+    </div>
+</section>
+{% endblock %}

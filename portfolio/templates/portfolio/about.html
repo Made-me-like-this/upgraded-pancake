@@ -1,0 +1,62 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}About | {{ info.second_name }}{% endblock %}
+{% block meta_description %}Learn more about {{ info.first_name }} {{ info.second_name }}, background, skills, and experience.{% endblock %}
+{% block meta_keywords %}{{ info.first_name }}, {{ info.second_name }}, about, skills, experience, background{% endblock %}
+
+{% block content %}
+<section class="about-header">
+    <h1>About Me</h1>
+</section>
+
+<section class="about-content">
+    <div class="about-grid">
+        <div class="about-image">
+            {% if info.profile_image %}
+            <img src="{{ info.profile_image.url }}" alt="{{ info.first_name }} {{ info.second_name }}">
+            {% endif %}
+        </div>
+        <div class="about-text">
+            <h2>Hello, this is <span class="highlight">{{ info.second_name }}</span> here.</h2>
+
+            <div class="bio">
+                {{ info.bio|safe }}
+            </div>
+
+            {% if info.location %}
+            <div class="location">
+                <i class="fas fa-map-marker-alt"></i> {{ info.location }}
+            </div>
+            {% endif %}
+
+            <div class="social-links-about">
+                {% for social in social_media %}
+                <a href="{{ social.url }}" target="_blank" rel="noopener" title="{{ social.platform }}">
+                    <i class="fab fa-{{ social.platform }}"></i>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="skills-section">
+    <h2>My Skills</h2>
+    <div class="skills-container">
+        {% for skill in skills %}
+        <div class="skill-card">
+            <h3>{{ skill.name }}</h3>
+            {% if skill.description %}
+            <p>{{ skill.description }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="cta-section">
+    <h2>Interested in working together?</h2>
+    <p>I'm always open to discussing new projects, creative ideas or opportunities to be part of your vision.</p>
+    <a href="{% url 'contact' %}" class="btn btn-primary">Get In Touch</a>
+</section>
+{% endblock %}

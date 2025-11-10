@@ -1,0 +1,228 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}CV Maker - {{ user.username }}{% endblock %}
+{% block meta_description %}Create professional CVs for free using {{ info.first_name }} {{ info.second_name }}'s CV Maker tool.{% endblock %}
+{% block meta_keywords %}CV maker, resume builder, curriculum vitae, job application, {{ info.first_name }}, {{ info.second_name }}{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/cv_maker.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="cv-maker-section">
+    <div class="container">
+    {% if messages %}
+    <div class="message-container">
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+        <h1>CV Maker</h1>
+        <p class="intro">Create a professional CV in minutes. Choose a template and get started.</p>
+
+        {% if user.is_authenticated %}
+        <div class="user-cvs">
+            <h2>Your CVs</h2>
+            {% if user_cvs %}
+            <div class="cv-list">
+                {% for cv in user_cvs %}
+                <div class="cv-item">
+                    <h3>{{ cv.title }}</h3>
+                    <p>Created: {{ cv.created_at|date:"M d, Y" }}</p>
+                    <p>Last Updated: {{ cv.updated_at|date:"M d, Y" }}</p>
+                    <div class="cv-actions">
+                        <a href="{% url 'view_cv' cv.id %}" class="btn btn-view">View</a>
+                        <a href="{% url 'edit_cv' cv.id %}" class="btn btn-edit">Edit</a>
+                        <a href="{% url 'download_cv_pdf' cv.id %}" class="btn btn-download">Download PDF</a>
+                        <a href="{% url 'delete_cv' cv.id %}" class="btn btn-delete">Delete</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="intro">You haven't created any CVs yet. Get started by choosing a template below.</p>
+            {% endif %}
+        </div>
+        {% else %}
+        <div class="login-prompt">
+            <p>Sign in to save and manage your CVs.</p>
+            <a href="{% url 'login' %}?next={% url 'cv_maker' %}" class="btn btn-primary">Sign In</a>
+        </div>
+        {% endif %}
+
+<div class="templates-section">
+    <h2>CV Templates</h2>
+    <div class="templates-grid">
+        {% for template in templates %}
+        <div class="template-item">
+            <div class="template-preview">
+                <img src="{% static template.thumbnail %}" alt="{{ template.name }}">
+            </div>
+            <h3>{{ template.name }}</h3>
+            <a href="{% url 'create_cv_with_template' template.filename %}" class="btn btn-primary">Use This Template</a>
+        </div>
+        {% empty %}
+        <p>No templates available.</p>
+        {% endfor %}
+    </div>
+</div>
+
+
+        <div class="cv-maker-features">
+            <h2>Features</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <i class="fas fa-palette"></i>
+                    <h3>Professional Templates</h3>
+                    <p>Choose from a variety of professional CV templates designed to impress employers.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-file-pdf"></i>
+                    <h3>PDF Export</h3>
+                    <p>Download your CV as a high-quality PDF, ready to be sent to potential employers.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-edit"></i>
+                    <h3>Easy Editing</h3>
+                    <p>Update your CV anytime with our user-friendly editor. No design skills required.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-save"></i>
+                    <h3>Save & Reuse</h3>
+                    <p>Create multiple versions of your CV for different job applications.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    setTimeout(() => {
+        document.querySelectorAll('.alert').forEach(alert => {
+            alert.classList.add('hidden');
+            setTimeout(() => alert.remove(), 500);
+        });
+    }, 3000); // Disappears after 3 seconds
+    // This file supplements the inline script in create.html
+// Additional functionality can be added here if needed
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Date input formatting and validation
+    const dateInputs = document.querySelectorAll('input[type="date"]');
+
+    dateInputs.forEach(input => {
+        // Set default format for date inputs
+        input.addEventListener('blur', function() {
+            if (this.value) {
+                const date = new Date(this.value);
+                if (!isNaN(date.getTime())) {
+                    const year = date.getFullYear();
+                    let month = date.getMonth() + 1;
+                    month = month < 10 ? '0' + month : month;
+                    const formattedDate = `${year}-${month}`;
+                    this.value = formattedDate;
+                }
+            }
+        });
+    });
+
+    // Skill level visualization
+    const skillLevelInputs = document.querySelectorAll('input[name$="-level"]');
+
+    skillLevelInputs.forEach(input => {
+        // Create level visualization on load
+        createLevelVisualization(input);
+
+        // Update visualization on change
+        input.addEventListener('change', function() {
+            createLevelVisualization(this);
+        });
+    });
+
+    function createLevelVisualization(input) {
+        // Remove existing visualization if any
+        const parent = input.parentNode;
+        const existingViz = parent.querySelector('.skill-level-viz');
+        if (existingViz) {
+            existingViz.remove();
+        }
+
+        // Create new visualization
+        const level = parseInt(input.value) || 0;
+        if (level > 0) {
+            const viz = document.createElement('div');
+            viz.className = 'skill-level-viz';
+            viz.style.display = 'flex';
+            viz.style.marginTop = '5px';
+            viz.style.gap = '3px';
+
+            for (let i = 1; i <= 5; i++) {
+                const dot = document.createElement('div');
+                dot.style.width = '12px';
+                dot.style.height = '12px';
+                dot.style.borderRadius = '50%';
+                dot.style.backgroundColor = i <= level ? '#4a6fdc' : '#eee';
+                viz.appendChild(dot);
+            }
+
+            input.parentNode.appendChild(viz);
+        }
+    }
+
+    // Form validation
+    const cvForm = document.getElementById('cv-form');
+
+    if (cvForm) {
+        cvForm.addEventListener('submit', function(e) {
+            // Get all required fields in the active section
+            const activeSection = document.querySelector('.form-section.active');
+            const requiredFields = activeSection.querySelectorAll('input[required], textarea[required], select[required]');
+            let valid = true;
+
+            requiredFields.forEach(field => {
+                if (!field.value) {
+                    // Mark field as invalid
+                    field.classList.add('invalid');
+
+                    // Create error message if doesn't exist
+                    let errorMsg = field.parentNode.querySelector('.form-error');
+                    if (!errorMsg) {
+                        errorMsg = document.createElement('div');
+                        errorMsg.className = 'form-error';
+                        errorMsg.textContent = 'This field is required';
+                        field.parentNode.appendChild(errorMsg);
+                    }
+
+                    valid = false;
+                } else {
+                    // Remove invalid class and error message
+                    field.classList.remove('invalid');
+                    const errorMsg = field.parentNode.querySelector('.form-error');
+                    if (errorMsg) {
+                        errorMsg.remove();
+                    }
+                }
+            });
+
+            if (!valid) {
+                e.preventDefault();
+                // Scroll to first invalid field
+                const firstInvalid = activeSection.querySelector('.invalid');
+                if (firstInvalid) {
+                    firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        });
+    }
+});
+
+</script>
+
+{% endblock %}

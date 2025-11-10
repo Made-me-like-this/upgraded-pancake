@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ info.second_name }} - Personal Portfolio{% endblock %}</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="{% block meta_description %}Portfolio and personal website of {{ info.first_name }} {{ info.second_name }}. Check out my projects and skills.{% endblock %}">
+    <meta name="keywords" content="{% block meta_keywords %}{{ info.first_name }}, {{ info.second_name }}, portfolio, developer, projects{% endblock %}">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="{% block og_title %}{{ info.second_name }} - Personal Portfolio{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Portfolio and personal website of {{ info.first_name }} {{ info.second_name }}. Check out my projects and skills.{% endblock %}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    {% if info.profile_image %}
+    <meta property="og:image" content="{{ info.profile_image.url }}">
+    {% endif %}
+
+    <!-- Canonical URL for SEO -->
+    <link rel="canonical" href="{{ request.build_absolute_uri }}">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!--    <link rel="stylesheet" href="{% static 'webfonts/fa-brands-400.ttf' %}">
+    <link rel="stylesheet" href="{% static 'webfonts/fa-brands-400.woff2' %}">
+    <link rel="stylesheet" href="{% static 'webfonts/fa-regular-400.ttf' %}">
+    <link rel="stylesheet" href="{% static 'webfonts/fa-regular-400.woff2' %}">
+    <link rel="stylesheet" href="{% static 'webfonts/fa-solid-900.ttf' %}">
+    <link rel="stylesheet" href="{% static 'webfonts/fa-solid-900.woff2' %}">
+    <link rel="stylesheet" href="{% static 'webfonts/fa-v4compatibility.ttf' %}">
+    <link rel="stylesheet" href="{% static 'webfonts/fa-v4compatibility.woff2' %}">-->
+<!--     <link rel="stylesheet" href="{% static 'css/all.min.css' %}"> -->
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="{% url 'home' %}">{{ info.second_name }}</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a href="{% url 'projects' %}">Projects</a></li>
+                <li><a href="{% url 'cv_maker' %}">CV Maker</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                {% for social in social_media %}
+                <a href="{{ social.url }}" target="_blank" rel="noopener" title="{{ social.platform }}">
+                    <i class="fab fa-{{ social.platform }}"></i>
+                </a>
+                {% endfor %}
+            </div>
+            <p>&copy; {% now "Y" %} {{ info.second_name }}. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

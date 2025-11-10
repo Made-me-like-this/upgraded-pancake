@@ -1,0 +1,108 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}Contact | {{ info.second_name }}{% endblock %}
+{% block meta_description %}Get in touch with {{ info.first_name }} {{ info.second_name }} for collaboration, questions or opportunities.{% endblock %}
+{% block meta_keywords %}{{ info.first_name }}, {{ info.second_name }}, contact, email, collaboration{% endblock %}
+
+{% block content %}
+<section class="contact-header">
+    <h1>Get In Touch</h1>
+    <p>Have a question or want to work together? Feel free to reach out!</p>
+</section>
+
+<section class="contact-content">
+    <div class="contact-grid">
+        <div class="contact-info">
+            <h2>Contact Information</h2>
+
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <h3>Email</h3>
+                    <p><a href="mailto:{{ info.email }}">{{ info.email }}</a></p>
+                </div>
+            </div>
+
+            {% if info.location %}
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                    <h3>Location</h3>
+                    <p>{{ info.location }}</p>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="contact-item">
+                <i class="fas fa-share-alt"></i>
+                <div>
+                    <h3>Social Media</h3>
+                    <div class="social-links-contact">
+                        {% for social in social_media %}
+                        <a href="{{ social.url }}" target="_blank" rel="noopener" title="{{ social.platform }}">
+                            <i class="fab fa-{{ social.platform }}"></i>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <h2>Send Me a Message</h2>
+            <form id="contactForm" method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+
+            <div id="formStatus" class="form-status"></div>
+        </div>
+    </div>
+</section>
+
+{% block extra_scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const contactForm = document.getElementById('contactForm');
+        const formStatus = document.getElementById('formStatus');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Here you would normally send the form data via AJAX
+                // For now, let's just show a success message
+                formStatus.innerHTML = '<div class="success-message">Your message has been sent! I\'ll get back to you soon.</div>';
+                contactForm.reset();
+
+                // Hide the message after 5 seconds
+                setTimeout(function() {
+                    formStatus.innerHTML = '';
+                }, 5000);
+            });
+        }
+    });
+</script>
+{% endblock %}
+
+{% endblock %}

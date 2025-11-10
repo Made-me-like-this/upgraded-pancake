@@ -1,0 +1,410 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}{{ action }} CV - {{ info.second_name }}{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/cv_form.css' %}">
+
+{% endblock %}
+
+{% block content %}
+<section class="cv-form-section">
+    <div class="container">
+        <h1>{{ action }} Your CV</h1>
+
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="post" class="cv-form">
+            {% csrf_token %}
+
+            <div class="form-section">
+                <h2>Basic Information</h2>
+                <div class="form-group">
+                    <label for="{{ form.title.id_for_label }}">CV Title (for your reference)</label>
+                    {{ form.title }}
+                    {% if form.title.errors %}
+                    <div class="error">{{ form.title.errors }}</div>
+                    {% endif %}
+                </div>
+
+
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.full_name.id_for_label }}">Full Name</label>
+                        {{ form.full_name }}
+                        {% if form.full_name.errors %}
+                        <div class="error">{{ form.full_name.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.email.id_for_label }}">Email</label>
+                        {{ form.email }}
+                        {% if form.email.errors %}
+                        <div class="error">{{ form.email.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.phone.id_for_label }}">Phone</label>
+                        {{ form.phone }}
+                        {% if form.phone.errors %}
+                        <div class="error">{{ form.phone.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.address.id_for_label }}">Address</label>
+                    {{ form.address }}
+                    {% if form.address.errors %}
+                    <div class="error">{{ form.address.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.website.id_for_label }}">Website/Portfolio</label>
+                    {{ form.website }}
+                    {% if form.website.errors %}
+                    <div class="error">{{ form.website.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.summary.id_for_label }}">Professional Summary</label>
+                    {{ form.summary }}
+                    {% if form.summary.errors %}
+                    <div class="error">{{ form.summary.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if education_formset %}
+            <div class="form-section">
+                <h2>Education</h2>
+                {{ education_formset.management_form }}
+                <div id="education-forms">
+                    {% for education_form in education_formset %}
+                    <div class="formset-form">
+                        {% for hidden in education_form.hidden_fields %}
+                        {{ hidden }}
+                        {% endfor %}
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="{{ education_form.institution.id_for_label }}">Institution</label>
+                                {{ education_form.institution }}
+                                {% if education_form.institution.errors %}
+                                <div class="error">{{ education_form.institution.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ education_form.degree.id_for_label }}">Degree</label>
+                                {{ education_form.degree }}
+                                {% if education_form.degree.errors %}
+                                <div class="error">{{ education_form.degree.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ education_form.field_of_study.id_for_label }}">Field of Study</label>
+                            {{ education_form.field_of_study }}
+                            {% if education_form.field_of_study.errors %}
+                            <div class="error">{{ education_form.field_of_study.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="{{ education_form.start_date.id_for_label }}">Start Date</label>
+                                {{ education_form.start_date }}
+                                {% if education_form.start_date.errors %}
+                                <div class="error">{{ education_form.start_date.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="form-group end-date-group">
+                                <label for="{{ education_form.end_date.id_for_label }}">End Date</label>
+                                {{ education_form.end_date }}
+                                <div class="checkbox-group">
+                                    {{ education_form.current }}
+                                    <label for="{{ education_form.current.id_for_label }}">Current</label>
+                                </div>
+                                {% if education_form.end_date.errors %}
+                                <div class="error">{{ education_form.end_date.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ education_form.description.id_for_label }}">Description</label>
+                            {{ education_form.description }}
+                            {% if education_form.description.errors %}
+                            <div class="error">{{ education_form.description.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        {% if education_form.instance.pk %}
+                        <div class="delete-group">
+                            {{ education_form.DELETE }}
+                            <label for="{{ education_form.DELETE.id_for_label }}">Delete this education</label>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                <button type="button" class="btn btn-add" id="add-education">Add Education</button>
+            </div>
+            {% endif %}
+
+            {% if experience_formset %}
+            <div class="form-section">
+                <h2>Experience</h2>
+                {{ experience_formset.management_form }}
+                <div id="experience-forms">
+                    {% for experience_form in experience_formset %}
+                    <div class="formset-form">
+                        {% for hidden in experience_form.hidden_fields %}
+                        {{ hidden }}
+                        {% endfor %}
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="{{ experience_form.company.id_for_label }}">Company</label>
+                                {{ experience_form.company }}
+                                {% if experience_form.company.errors %}
+                                <div class="error">{{ experience_form.company.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ experience_form.position.id_for_label }}">Position</label>
+                                {{ experience_form.position }}
+                                {% if experience_form.position.errors %}
+                                <div class="error">{{ experience_form.position.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ experience_form.location.id_for_label }}">Location</label>
+                            {{ experience_form.location }}
+                            {% if experience_form.location.errors %}
+                            <div class="error">{{ experience_form.location.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="{{ experience_form.start_date.id_for_label }}">Start Date</label>
+                                {{ experience_form.start_date }}
+                                {% if experience_form.start_date.errors %}
+                                <div class="error">{{ experience_form.start_date.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="form-group end-date-group">
+                                <label for="{{ experience_form.end_date.id_for_label }}">End Date</label>
+                                {{ experience_form.end_date }}
+                                <div class="checkbox-group">
+                                    {{ experience_form.current }}
+                                    <label for="{{ experience_form.current.id_for_label }}">Current</label>
+                                </div>
+                                {% if experience_form.end_date.errors %}
+                                <div class="error">{{ experience_form.end_date.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ experience_form.description.id_for_label }}">Description</label>
+                            {{ experience_form.description }}
+                            {% if experience_form.description.errors %}
+                            <div class="error">{{ experience_form.description.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        {% if experience_form.instance.pk %}
+                        <div class="delete-group">
+                            {{ experience_form.DELETE }}
+                            <label for="{{ experience_form.DELETE.id_for_label }}">Delete this experience</label>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                <button type="button" class="btn btn-add" id="add-experience">Add Experience</button>
+            </div>
+            {% endif %}
+
+            {% if skill_formset %}
+            <div class="form-section">
+                <h2>Skills</h2>
+                {{ skill_formset.management_form }}
+                <div id="skill-forms">
+                    {% for skill_form in skill_formset %}
+                    <div class="formset-form skill-form">
+                        {% for hidden in skill_form.hidden_fields %}
+                        {{ hidden }}
+                        {% endfor %}
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="{{ skill_form.name.id_for_label }}">Skill</label>
+                                {{ skill_form.name }}
+                                {% if skill_form.name.errors %}
+                                <div class="error">{{ skill_form.name.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ skill_form.level.id_for_label }}">Level</label>
+                                {{ skill_form.level }}
+                                {% if skill_form.level.errors %}
+                                <div class="error">{{ skill_form.level.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        {% if skill_form.instance.pk %}
+                        <div class="delete-group">
+                            {{ skill_form.DELETE }}
+                            <label for="{{ skill_form.DELETE.id_for_label }}">Delete this skill</label>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                <button type="button" class="btn btn-add" id="add-skill">Add Skill</button>
+            </div>
+            {% endif %}
+
+            {% if project_formset %}
+            <div class="form-section">
+                <h2>Projects</h2>
+                {{ project_formset.management_form }}
+                <div id="project-forms">
+                    {% for project_form in project_formset %}
+                    <div class="formset-form">
+                        {% for hidden in project_form.hidden_fields %}
+                        {{ hidden }}
+                        {% endfor %}
+
+                        <div class="form-group">
+                            <label for="{{ project_form.title.id_for_label }}">Project Title</label>
+                            {{ project_form.title }}
+                            {% if project_form.title.errors %}
+                            <div class="error">{{ project_form.title.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ project_form.description.id_for_label }}">Description</label>
+                            {{ project_form.description }}
+                            {% if project_form.description.errors %}
+                            <div class="error">{{ project_form.description.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ project_form.url.id_for_label }}">URL</label>
+                            {{ project_form.url }}
+                            {% if project_form.url.errors %}
+                            <div class="error">{{ project_form.url.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        {% if project_form.instance.pk %}
+                        <div class="delete-group">
+                            {{ project_form.DELETE }}
+                            <label for="{{ project_form.DELETE.id_for_label }}">Delete this project</label>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                <button type="button" class="btn btn-add" id="add-project">Add Project</button>
+            </div>
+            {% endif %}
+
+            {% if certification_formset %}
+            <div class="form-section">
+                <h2>Certifications</h2>
+                {{ certification_formset.management_form }}
+                <div id="certification-forms">
+                    {% for certification_form in certification_formset %}
+                    <div class="formset-form">
+                        {% for hidden in certification_form.hidden_fields %}
+                        {{ hidden }}
+                        {% endfor %}
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="{{ certification_form.name.id_for_label }}">Certification Name</label>
+                                {{ certification_form.name }}
+                                {% if certification_form.name.errors %}
+                                <div class="error">{{ certification_form.name.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ certification_form.organization.id_for_label }}">Organization</label>
+                                {{ certification_form.organization }}
+                                {% if certification_form.organization.errors %}
+                                <div class="error">{{ certification_form.organization.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="{{ certification_form.date.id_for_label }}">Date</label>
+                                {{ certification_form.date }}
+                                {% if certification_form.date.errors %}
+                                <div class="error">{{ certification_form.date.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ certification_form.url.id_for_label }}">URL</label>
+                                {{ certification_form.url }}
+                                {% if certification_form.url.errors %}
+                                <div class="error">{{ certification_form.url.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        {% if certification_form.instance.pk %}
+                        <div class="delete-group">
+                            {{ certification_form.DELETE }}
+                            <label for="{{ certification_form.DELETE.id_for_label }}">Delete this certification</label>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                <button type="button" class="btn btn-add" id="add-certification">Add Certification</button>
+            </div>
+            {% endif %}
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save CV</button>
+                <a href="{% url 'cv_maker' %}" class="btn btn-secondary">Cancel</a>
+                {% if cv %}
+                <a href="{% url 'view_cv' cv.id %}" class="btn btn-view">Preview CV</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/cv-form.js' %}"></script>
+{% endblock %}

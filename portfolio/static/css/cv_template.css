@@ -1,0 +1,199 @@
+/* cv-template.css */
+.cv-view-section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.cv-actions-bar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-edit {
+  background-color: #3498db;
+  color: white;
+}
+
+.btn-download {
+  background-color: #2ecc71;
+  color: white;
+}
+
+.btn-back {
+  background-color: #f1f1f1;
+  color: #333;
+}
+
+.btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.cv-container {
+  background-color: #fff;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cv-document {
+  padding: 3rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+header {
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.cv-name {
+  font-size: 2.5rem;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+}
+
+.cv-contact-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.cv-contact-info div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cv-contact-info i {
+  color: #3498db;
+}
+
+.cv-contact-info a {
+  color: #3498db;
+  text-decoration: none;
+}
+
+.cv-contact-info a:hover {
+  text-decoration: underline;
+}
+
+section {
+  margin-bottom: 2.5rem;
+}
+
+h2 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.cv-entry {
+  margin-bottom: 1.5rem;
+}
+
+.entry-header {
+  margin-bottom: 0.75rem;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #3498db;
+}
+
+.entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.9rem;
+  margin-top: 0.4rem;
+  color: #7f8c8d;
+}
+
+.entry-organization {
+  font-weight: bold;
+  color: #34495e;
+}
+
+.entry-description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #444;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.skill-name {
+  width: 40%;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.skill-level {
+  width: 60%;
+}
+
+.skill-bar {
+  background-color: #ecf0f1;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.skill-progress {
+  height: 100%;
+  border-radius: 5px;
+  background-color: #3498db;
+  transition: width 1s ease-in-out;
+}
+
+.skill-beginner { width: 25%; }
+.skill-intermediate { width: 50%; }
+.skill-advanced { width: 75%; }
+.skill-expert { width: 100%; }
+
+@media (max-width: 768px) {
+  .cv-document {
+    padding: 1.5rem;
+  }
+
+  .cv-name {
+    font-size: 2rem;
+  }
+
+  .cv-contact-info {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}

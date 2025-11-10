@@ -1,0 +1,160 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}{{ user.username }} - CV{% endblock %}
+{% block meta_description %}{{ user.username }}'s CV - {{ cv.summary|truncatechars:150 }}{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/cv_template.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="cv-view-section">
+    <div class="cv-actions-bar">
+        {% if can_edit %}
+        <a href="{% url 'edit_cv' cv.id %}" class="btn btn-edit">Edit CV</a>
+        {% endif %}
+        <a href="{% url 'download_cv_pdf' cv.id %}" class="btn btn-download">Download PDF</a>
+        <a href="{% url 'cv_maker' %}" class="btn btn-back">Back to CV Maker</a>
+    </div>
+
+    <div class="cv-container">
+        <div class="cv-document">
+            <header>
+                <h1 class="cv-name">{{ user.username }}</h1>
+                <div class="cv-contact-info">
+                    {% if cv.email %}<div><i class="fas fa-envelope"></i> {{ cv.email }}</div>{% endif %}
+                    {% if cv.phone %}<div><i class="fas fa-phone"></i> {{ cv.phone }}</div>{% endif %}
+                    {% if cv.address %}<div><i class="fas fa-map-marker-alt"></i> {{ cv.address }}</div>{% endif %}
+                    {% if cv.website %}<div><i class="fas fa-globe"></i> <a href="{{ cv.website }}" target="_blank">{{ cv.website }}</a></div>{% endif %}
+                </div>
+            </header>
+
+            {% if cv.summary %}
+            <section class="cv-summary">
+                <h2>Professional Summary</h2>
+                <p>{{ cv.summary }}</p>
+            </section>
+            {% endif %}
+
+            {% if cv.experiences.all %}
+            <section class="cv-experience">
+                <h2>Experience</h2>
+                {% for experience in cv.experiences.all %}
+                <div class="cv-entry">
+                    <div class="entry-header">
+                        <h3>{{ experience.position }}</h3>
+                        <div class="entry-meta">
+                            <div class="entry-organization">{{ experience.company }}</div>
+                            {% if experience.location %}<div class="entry-location">{{ experience.location }}</div>{% endif %}
+                            <div class="entry-date">
+                                {{ experience.start_date|date:"M Y" }} -
+                                {% if experience.current %}Present{% else %}{{ experience.end_date|date:"M Y" }}{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% if experience.description %}
+                    <div class="entry-description">
+                        {{ experience.description|linebreaks }}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </section>
+            {% endif %}
+
+            {% if cv.educations.all %}
+            <section class="cv-education">
+                <h2>Education</h2>
+                {% for education in cv.educations.all %}
+                <div class="cv-entry">
+                    <div class="entry-header">
+                        <h3>{{ education.degree }}{% if education.field_of_study %} in {{ education.field_of_study }}{% endif %}</h3>
+                        <div class="entry-meta">
+                            <div class="entry-organization">{{ education.institution }}</div>
+                            <div class="entry-date">
+                                {{ education.start_date|date:"M Y" }} -
+                                {% if education.current %}Present{% else %}{{ education.end_date|date:"M Y" }}{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% if education.description %}
+                    <div class="entry-description">
+                        {{ education.description|linebreaks }}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </section>
+            {% endif %}
+
+            {% if cv.skills.all %}
+            <section class="cv-skills">
+                <h2>Skills</h2>
+                <div class="skills-grid">
+                    {% for skill in cv.skills.all %}
+                    <div class="skill-item">
+                        <div class="skill-name">{{ skill.name }}</div>
+                        <div class="skill-level">
+                            <div class="skill-bar">
+                                <div class="skill-progress skill-{{ skill.level }}" title="{{ skill.get_level_display }}"></div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endif %}
+
+            {% if cv.projects.all %}
+            <section class="cv-projects">
+                <h2>Projects</h2>
+                {% for project in cv.projects.all %}
+                <div class="cv-entry">
+                    <div class="entry-header">
+                        <h3>
+                            {% if project.url %}
+                            <a href="{{ project.url }}" target="_blank">{{ project.title }}</a>
+                            {% else %}
+                            {{ project.title }}
+                            {% endif %}
+                        </h3>
+                    </div>
+                    {% if project.description %}
+                    <div class="entry-description">
+                        {{ project.description|linebreaks }}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </section>
+            {% endif %}
+
+            {% if cv.certifications.all %}
+            <section class="cv-certifications">
+                <h2>Certifications</h2>
+                {% for certification in cv.certifications.all %}
+                <div class="cv-entry certification-entry">
+                    <div class="entry-header">
+                        <h3>
+                            {% if certification.url %}
+                            <a href="{{ certification.url }}" target="_blank">{{ certification.name }}</a>
+                            {% else %}
+                            {{ certification.name }}
+                            {% endif %}
+                        </h3>
+                        <div class="entry-meta">
+                            <div class="entry-organization">{{ certification.organization }}</div>
+                            {% if certification.date %}
+                            <div class="entry-date">{{ certification.date|date:"M Y" }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </section>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

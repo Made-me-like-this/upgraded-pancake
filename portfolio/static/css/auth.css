@@ -1,0 +1,117 @@
+/* General container styling */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: white;
+}
+
+/* Card styling */
+.auth-card {
+    background: dark-white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    width: 350px;
+    text-align: center;
+}
+
+/* Headings */
+h2 {
+    color: black;
+    margin-bottom: 1rem;
+}
+
+/* Form fields */
+.form-group {
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: purple;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #333;
+    border-radius: 5px;
+    background-color: white;
+    color: black;
+}
+
+/* Submit button */
+.btn-primary {
+    width: 50%;
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-primary:hover {
+    background: pink;
+}
+
+/* Message alerts */
+.messages {
+    margin-bottom: 1rem;
+}
+
+.alert {
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.alert-success {
+    background-color: #2e7d32;
+    color: white;
+}
+
+.alert-error {
+    background-color: #b00020;
+    color: white;
+}
+
+/* Links */
+.auth-links {
+    margin-top: 1rem;
+    font-size: 14px;
+    color: #bbb;
+}
+
+.auth-links a {
+    color: #03dac5;
+    text-decoration: none;
+}
+
+.auth-links a:hover {
+    text-decoration: underline;
+}
+
+.alert {
+    padding: 10px 20px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.alert-success { background-color: #28a745; } /* Green */
+.alert-error { background-color: #dc3545; } /* Red */
+.alert-warning { background-color: #ffc107; } /* Yellow */
+
+.hidden {
+    opacity: 0;
+}
